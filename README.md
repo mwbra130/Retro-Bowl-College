@@ -2,7 +2,7 @@
 
 Some apps I patched and other apps that were requested if you would like to request an app please drop a comment in my reddit discussion for patches: https://www.reddit.com/r/MorpheApp/s/xRx6wdTYA5
 
-**26 apps · 44 patches** · current bundle: [v0.0.3](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.3)
+**26 apps · 44 patches** · current bundle: [v0.0.4](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.4)
 
 ## Apps
 
@@ -13,7 +13,7 @@ Some apps I patched and other apps that were requested if you would like to requ
      the GRID_START / GRID_END markers on every release — new apps get their name, Play
      Store icon and experimental marker automatically, and grid names link to the
      detailed sections below (which use the apps' full Play Store names). Kept OUTSIDE the auto-generated patches
-     block below on purpose. Reflects bundle v0.0.3. -->
+     block below on purpose. Reflects bundle v0.0.4. -->
 
 <!-- GRID_START -->
 <table>
@@ -162,7 +162,7 @@ Some apps I patched and other apps that were requested if you would like to requ
 ## Patch descriptions
 
 <!-- PATCHES_START -->
-> **[v0.0.3](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;44 patches total
+> **[v0.0.4](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;44 patches total
 <a id="app-com-hapibits-soundlift" name="app-com-hapibits-soundlift"></a>
 <details>
 <summary>Echo Equalizer: Bass Booster&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
@@ -266,6 +266,23 @@ Some apps I patched and other apps that were requested if you would like to requ
 
 </details>
 
+<a id="app-com-dev47apps-obsdroidcam" name="app-com-dev47apps-obsdroidcam"></a>
+<details>
+<summary>DroidCam Webcam & OBS Camera&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
+<br>
+
+**Supported versions:**
+
+| 10.0 |
+| :---: |
+
+| Patch | Description | Options |
+|----------|----------------|-----------|
+| [Disable PairIP license check](#disable-pairip-license-check) | Disables PairIP license verification, VM checks, and repeated background checks. |  |
+| [Unlock Pro](#unlock-pro) | Unlocks DroidCam Pro (HD/4K, no watermark, all options): the license verdict is forced to Pro and renews itself at every silent re-check. Requires 'Disable PairIP license check'. DroidCam 10.0 only. |  |
+
+</details>
+
 <a id="app-com-skylum-luminar" name="app-com-skylum-luminar"></a>
 <details>
 <summary>Luminar: Photo Editor&Enhancer&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
@@ -281,23 +298,6 @@ Some apps I patched and other apps that were requested if you would like to requ
 | [Disable PairIP license check](#disable-pairip-license-check) | Disables PairIP license verification, VM checks, and repeated background checks. |  |
 | [Enable Lifetime](#enable-lifetime) | Turns on Lifetime permanently: every premium feature unlocks as if the one-time Lifetime purchase (Mobile + Web) were bought, and stays on across restarts. |  |
 | [Remove telemetry](#remove-telemetry) | Stops the app reporting usage: AppsFlyer and the TikTok Business SDK never initialize, Skylum's own stats sender (stats-api.skylum.com) is disabled, Firebase Analytics/Crashlytics/Performance collection is turned off, and Sentry is removed. Editing, purchases and sign-in are unaffected. Luminar 4.6 only. |  |
-
-</details>
-
-<a id="app-com-dev47apps-obsdroidcam" name="app-com-dev47apps-obsdroidcam"></a>
-<details>
-<summary>DroidCam Webcam & OBS Camera&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
-<br>
-
-**Supported versions:**
-
-| 10.0 |
-| :---: |
-
-| Patch | Description | Options |
-|----------|----------------|-----------|
-| [Disable PairIP license check](#disable-pairip-license-check) | Disables PairIP license verification, VM checks, and repeated background checks. |  |
-| [Unlock Pro](#unlock-pro) | Unlocks DroidCam Pro (HD/4K, no watermark, all options): the license verdict is forced to Pro and renews itself at every silent re-check. Requires 'Disable PairIP license check'. DroidCam 10.0 only. |  |
 
 </details>
 

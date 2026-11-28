@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.0.3",
+  "version": "0.0.4",
   "patches": [
     {
       "name": "Change installer source",
@@ -233,32 +233,6 @@
       "name": "Disable PairIP license check",
       "description": "Disables PairIP license verification, VM checks, and repeated background checks.",
       "default": true,
-      "dependencies": [],
-      "compatiblePackages": [
-        {
-          "packageName": "com.skylum.luminar",
-          "name": "Luminar",
-          "description": null,
-          "apkFileType": "XAPK",
-          "appIconColor": "#7C4DFF",
-          "signatures": null,
-          "targets": [
-            {
-              "version": "4.6",
-              "versionCodes": null,
-              "isExperimental": false,
-              "minSdk": null,
-              "description": null
-            }
-          ]
-        }
-      ],
-      "options": []
-    },
-    {
-      "name": "Disable PairIP protection",
-      "description": "Lets the patched app run: replaces PairIP's VM startup with harvested vault/handle data, removes the signature check and license dialog, installs the decrypted native libraries and runtime classes, and fixes camera streaming. DroidCam 10.0 only.",
-      "default": true,
       "dependencies": [
         "ResourcePatch"
       ],
@@ -273,6 +247,32 @@
           "targets": [
             {
               "version": "10.0",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": null
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Disable PairIP license check",
+      "description": "Disables PairIP license verification, VM checks, and repeated background checks.",
+      "default": true,
+      "dependencies": [],
+      "compatiblePackages": [
+        {
+          "packageName": "com.skylum.luminar",
+          "name": "Luminar",
+          "description": null,
+          "apkFileType": "XAPK",
+          "appIconColor": "#7C4DFF",
+          "signatures": null,
+          "targets": [
+            {
+              "version": "4.6",
               "versionCodes": null,
               "isExperimental": false,
               "minSdk": null,
@@ -1131,7 +1131,7 @@
     },
     {
       "name": "Unlock Pro",
-      "description": "Unlocks DroidCam Pro (HD/4K, no watermark, all options): the license verdict is forced to Pro and renews itself at every silent re-check. Requires 'Disable PairIP protection'. DroidCam 10.0 only.",
+      "description": "Unlocks DroidCam Pro (HD/4K, no watermark, all options): the license verdict is forced to Pro and renews itself at every silent re-check. Requires 'Disable PairIP license check'. DroidCam 10.0 only.",
       "default": true,
       "dependencies": [
         "BytecodePatch"
