@@ -2,7 +2,7 @@
 
 Some apps I patched and other apps that were requested if you would like to request an app please drop a comment in my reddit discussion for patches: https://www.reddit.com/r/MorpheApp/s/xRx6wdTYA5
 
-**26 apps · 44 patches** · current bundle: [v0.0.4](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.4)
+**26 apps · 44 patches** · current bundle: [v0.0.2](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.2)
 
 ## Apps
 
@@ -13,7 +13,7 @@ Some apps I patched and other apps that were requested if you would like to requ
      the GRID_START / GRID_END markers on every release — new apps get their name, Play
      Store icon and experimental marker automatically, and grid names link to the
      detailed sections below (which use the apps' full Play Store names). Kept OUTSIDE the auto-generated patches
-     block below on purpose. Reflects bundle v0.0.4. -->
+     block below on purpose. Reflects bundle v0.0.2. -->
 
 <!-- GRID_START -->
 <table>
@@ -162,7 +162,7 @@ Some apps I patched and other apps that were requested if you would like to requ
 ## Patch descriptions
 
 <!-- PATCHES_START -->
-> **[v0.0.4](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;44 patches total
+> **[v0.0.2](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.2)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;44 patches total
 <a id="app-com-hapibits-soundlift" name="app-com-hapibits-soundlift"></a>
 <details>
 <summary>Echo Equalizer: Bass Booster&nbsp;&nbsp;•&nbsp;&nbsp;2 patches</summary>
