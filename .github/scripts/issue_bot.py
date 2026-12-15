@@ -66,7 +66,19 @@ def confirm(issue,c):
  api(f"/issues/{issue['number']}","PATCH",{"state":"closed","state_reason":"duplicate"})
  latest=api(f"/issues/{issue['number']}")
  labels(latest,["duplicate"],["question"])
+def confirm_reactions():
+ for issue in api("/issues?state=open&per_page=100"):
+  if "pull_request" in issue or kind(issue)!="bug":continue
+  for item in api(f"/issues/{issue['number']}/comments?per_page=100"):
+   if "morphe-issue-bot:duplicate-suggestion" not in item.get("body",""):continue
+   reactions=api(f"/issues/comments/{item['id']}/reactions")
+   reporter=issue.get("user",{}).get("login")
+   if any(r.get("content")=="+1" and r.get("user",{}).get("login")==reporter for r in reactions):
+    matches=re.findall(r"(?m)^- #([0-9]+):",item.get("body",""))
+    if matches:confirm(issue,{"body":"/duplicate #"+matches[0],"user":{"login":reporter}})
+    break
 def stale():
+ confirm_reactions()
  for issue in api("/issues?state=open&labels=question&per_page=100"):
   if "pull_request" in issue or kind(issue)!="bug" or not missing(issue.get("body","")):continue
   updated=datetime.fromisoformat(issue["updated_at"].replace("Z","+00:00"))
