@@ -23,7 +23,7 @@ def missing(body,fields=BUG_FIELDS):
  out=[x for x in fields if not section(body,x)]
  if fields==BUG_FIELDS:
   source=section(body,"APK download source and direct link")
-  if source and not re.search(r"https?://\\S+",source):out.append("A direct URL to the APK source")
+  if source and not re.search(r"https?://\S+",source):out.append("A direct URL to the APK source")
   evidence=section(body,"Screenshot or screen recording (required)")
   if not MEDIA.search(body or ""):out.append("A GitHub screenshot/video attachment URL")
  return list(dict.fromkeys(out))
