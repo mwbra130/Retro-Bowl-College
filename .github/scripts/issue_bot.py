@@ -37,7 +37,7 @@ def kind(issue):
  return "other"
 def handle(issue):
  t=kind(issue)
- if t=="other":return
+ if t in {"other","app-update"}:return
  if t=="feature":
   labels(issue,[],["question"])
   app=section(issue.get("body",""),"App name"); request=section(issue.get("body",""),"Feature requested")
