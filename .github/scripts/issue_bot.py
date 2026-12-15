@@ -23,7 +23,7 @@ def missing(body):
  source=section(body,"APK download source and direct link")
  if source and not re.search(r"https?://\S+",source):out.append("A direct URL to the APK source")
  evidence=section(body,"Screenshot or screen recording (required)")
- if evidence and not MEDIA.search(evidence):out.append("A GitHub screenshot/video attachment URL")
+ if not MEDIA.search(body or ""):out.append("A GitHub screenshot/video attachment URL")
  return list(dict.fromkeys(out))
 def labels(issue,add=(),remove=()):
  old=[x["name"] for x in issue.get("labels",[])]; new=list(dict.fromkeys([x for x in old if x not in remove]+list(add)))
@@ -33,6 +33,7 @@ def kind(issue):
  names={x["name"].lower() for x in issue.get("labels",[])}; title=issue.get("title","").lower()
  if "bug" in names or title.startswith("bug:"):return "bug"
  if "enhancement" in names or title.startswith("feat:"):return "feature"
+ if "app-update" in names:return "app-update"
  return "other"
 def handle(issue):
  t=kind(issue)
@@ -87,7 +88,11 @@ def confirm_reactions():
     matches=re.findall(r"(?m)^- #([0-9]+):",item.get("body",""))
     if matches:confirm(issue,{"body":"/duplicate #"+matches[0],"user":{"login":reporter}})
     break
+def reconcile_existing():
+ for issue in api("/issues?state=open&per_page=100"):
+  if "pull_request" not in issue and kind(issue) in {"bug","feature"}:handle(issue)
 def stale():
+ reconcile_existing()
  confirm_reactions()
  for issue in api("/issues?state=open&labels=question&per_page=100"):
   if "pull_request" in issue or kind(issue)!="bug" or not missing(issue.get("body","")):continue
