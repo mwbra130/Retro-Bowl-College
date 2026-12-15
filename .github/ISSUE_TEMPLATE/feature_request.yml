@@ -17,5 +17,5 @@ body:
     validations: { required: true }
   - type: textarea
     id: motivation
-    attributes: { label: Why is this useful? }
+    attributes: { label: 'Why is this useful?' }
     validations: { required: true }
