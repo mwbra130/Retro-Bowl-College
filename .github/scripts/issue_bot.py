@@ -36,16 +36,16 @@ def kind(issue):
 def handle(issue):
  t=kind(issue)
  if t=="other":return
- if t=="feature":labels(issue,["type: feature","status: open"],["status: waiting for reporter","status: resolved"]);return
- labels(issue,["type: bug"])
+ if t=="feature":labels(issue,[],["question"]);return
+ labels(issue,[],[])
  absent=missing(issue.get("body",""))
  if absent:
-  labels(issue,["status: waiting for reporter"],["status: open","status: resolved"])
+  labels(issue,["question"],[])
   key=hashlib.sha256("\n".join(absent).encode()).hexdigest()[:12]; marker=f"<!-- morphe-issue-bot:missing:{key} -->"
   comments=api(f"/issues/{issue['number']}/comments?per_page=100")
   if not any(marker in x.get("body","") for x in comments):
    comment(issue["number"],"Please edit this report and add the missing required information:\n\n"+"\n".join("- "+x for x in absent)+"\n\nIf still incomplete after 7 days, it will be closed automatically.\n\n"+marker)
- else:labels(issue,["status: open"],["status: waiting for reporter","status: resolved"])
+ else:labels(issue,[],["question"])
  p,pt=pkg(issue.get("body","")),patch(issue.get("body",""))
  if p and pt:
   all_issues=api("/issues?state=all&per_page=100&sort=updated&direction=desc")
@@ -64,22 +64,22 @@ def confirm(issue,c):
  comment(issue["number"],f"Duplicate confirmed. Continue in #{n}: {target['html_url']}")
  api(f"/issues/{issue['number']}","PATCH",{"state":"closed","state_reason":"duplicate"})
  latest=api(f"/issues/{issue['number']}")
- labels(latest,["duplicate","status: resolved"],["status: open","status: waiting for reporter"])
+ labels(latest,["duplicate"],["question"])
 def stale():
- for issue in api("/issues?state=open&labels=status%3A%20waiting%20for%20reporter&per_page=100"):
+ for issue in api("/issues?state=open&labels=question&per_page=100"):
   if "pull_request" in issue or kind(issue)!="bug" or not missing(issue.get("body","")):continue
   updated=datetime.fromisoformat(issue["updated_at"].replace("Z","+00:00"))
   if (datetime.now(timezone.utc)-updated).total_seconds()<604800:continue
   comment(issue["number"],"Closing because the required information was not added within 7 days. Submit a complete report if you still need help.")
   api(f"/issues/{issue['number']}","PATCH",{"state":"closed","state_reason":"not_planned"})
   latest=api(f"/issues/{issue['number']}")
-  labels(latest,["status: closed"],["status: waiting for reporter","status: open"])
+  labels(latest,[],["question"])
 def main():
  if EVENT_NAME in {"schedule","workflow_dispatch"}:stale();return
  if EVENT_NAME=="issues":
   i=EVENT["issue"]
   if EVENT.get("action")=="closed":
-   labels(i,["status: resolved" if i.get("state_reason")=="completed" else "status: closed"],["status: open","status: waiting for reporter"])
+   labels(i,[],["question"])
   elif EVENT.get("action") in {"opened","edited","reopened"}:handle(i)
  elif EVENT_NAME=="issue_comment":
   i=EVENT["issue"];c=EVENT["comment"]
