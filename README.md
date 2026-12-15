@@ -241,16 +241,6 @@ Some apps I patched and other apps that were requested if you would like to requ
 </table>
 <!-- GRID_END -->
 
-## Testing
-
-<sub>⚠️ Very experimental: these patches will most likely crash, glitch, or not work at all. Only use them if you understand that before installing.</sub>
-
-<!-- TESTING_START -->
-<table>
-
-</table>
-<!-- TESTING_END -->
-
 ## How to use
 
 1. Open **Morphe Manager** on your Android device.
