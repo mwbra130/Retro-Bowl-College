@@ -6,8 +6,8 @@ import sys
 from pathlib import Path
 
 ISSUE_RE = re.compile(r"\b(?:close|closes|closed|fix|fixes|fixed|resolve|resolves|resolved)\s+#(\d+)", re.I)
-SUBJECT_RE = re.compile(r"^(fix|feat|support)\((.+)\):\s*(.+)$")
-BULLET_RE = re.compile(r"^Bullet:\s*(fix|feat|support)\((.+)\):\s*(.+)$", re.I)
+SUBJECT_RE = re.compile(r"^(fix|feat|support)\((.+)\)(?::\s*(.*))?$")
+BULLET_RE = re.compile(r"^Bullet:\s*(fix|feat|support)\((.+)\)(?::\s*(.*))?$", re.I)
 
 
 def load_patches(path):
@@ -99,20 +99,15 @@ def main():
     sync_sha = {}
 
     def add(kind, app, patch, text, sha, issues):
-        key = (kind, norm(app), norm(patch), norm(text))
+        key = (kind, norm(app), norm(patch), norm(text) if kind == "support" else "")
         if key in seen:
             return
         seen.add(key)
         commit_app_patch.add((norm(app), norm(patch)))
-        line = f"* **{app} - {patch}:** {text}" if patch else f"* **{app}:** {text}"
-        if sha:
-            line += f" ([{sha[:7]}](https://github.com/{args.repo}/commit/{sha}))"
-        for n in issues:
-            line += f", closes [#{n}](https://github.com/{args.repo}/issues/{n})"
-        sections[kind].append((app.lower(), patch.lower(), line))
+        sections[kind].append([app.lower(), patch.lower(), app, patch, text if kind == "support" else "", sha, list(issues)])
 
     def handle(kind, scope, text, sha, issues):
-        text = text.strip()
+        text = (text or "").strip()
         if " - " in scope:
             app, patch = [s.strip() for s in scope.split(" - ", 1)]
             app = display_for(app) or app
@@ -123,19 +118,17 @@ def main():
             if ": " in text:
                 patch, text = [s.strip() for s in text.split(": ", 1)]
             elif text in patch_names:
-                patch, text = text, "update"
+                patch, text = text, ""
             else:
                 patch = ""
         if text.lower() == "update patches":
             sync_sha.setdefault(norm(app), sha)
             return
         sup = re.search(r"add support for\s+(\S+)", text, re.I)
-        if kind != "support" and sup and patch and norm(patch) not in norm(text):
-            pass
         if sup and (kind == "support" or not patch):
             add("support", app, patch, f"add support for {sup.group(1)}", sha, issues)
             return
-        add(kind, app, patch, text, sha, issues)
+        add(kind, app, patch, "", sha, issues)
 
     for sha, subject, body in commits:
         issues = issue_numbers(subject, body)
@@ -149,7 +142,7 @@ def main():
             for kind, scope, text in bullets:
                 handle(kind.lower(), scope, text, sha, issues)
         elif m:
-            handle(m.group(1), m.group(2), m.group(3), sha, issues)
+            handle(m.group(1), m.group(2), m.group(3) or "", sha, issues)
         else:
             m2 = re.match(r"^fix:\s*update (.+) patches$", subject)
             if m2:
@@ -161,11 +154,14 @@ def main():
     def attribution(app):
         return sync_sha.get(norm(app), args.head_sha)
 
+    old_packages = {pkg for pkg, _ in old}
     for key, (app, desc, versions) in sorted(new.items()):
         if (norm(app), norm(key[1])) in commit_app_patch:
             continue
-        if key not in old or old[key][1] != desc:
-            add("feat", app, key[1], desc, attribution(app), [])
+        if key not in old:
+            add("feat", app, key[1], "", attribution(app), [])
+        elif old[key][1] != desc:
+            add("fix", app, key[1], "", attribution(app), [])
 
     old_versions = {}
     for (pkg, _), (_, _, versions) in old.items():
@@ -175,18 +171,41 @@ def main():
             continue
         for v in versions:
             if v and v not in old_versions.get(pkg, set()):
-                if any(norm(v) in norm(line) and norm(app) in norm(line) for _, _, line in sections["support"]):
+                if any(norm(v) in norm(item[4]) and norm(app) == norm(item[2]) for item in sections["support"]):
                     continue
                 add("support", app, patch, f"add support for {v}", attribution(app), [])
+
+    for kind in sections:
+        sections[kind].sort(key=lambda item: (item[0], item[1]))
+    closes_done = set()
+    for kind in ("fix", "feat", "support"):
+        for item in sections[kind]:
+            keep = []
+            for n in item[6]:
+                if (item[0], n) not in closes_done:
+                    closes_done.add((item[0], n))
+                    keep.append(n)
+            item[6] = keep
+
+    def render(item):
+        _, _, app, patch, text, sha, issues = item
+        line = f"* **{app} - {patch}:**" if patch else f"* **{app}:**"
+        if text:
+            line += f" {text}"
+        if sha:
+            line += f" ([{sha[:7]}](https://github.com/{args.repo}/commit/{sha}))"
+        for n in issues:
+            line += f", closes [#{n}](https://github.com/{args.repo}/issues/{n})"
+        return line
 
     out = [f"## [{args.version}](https://github.com/{args.repo}/releases/tag/v{args.version}) ({args.date})", ""]
     wrote = False
     for kind, title in [("fix", "Bug Fixes"), ("feat", "New Features"), ("support", "Updated App Support")]:
-        items = sorted(sections[kind])
+        items = sections[kind]
         if not items:
             continue
         wrote = True
-        out += [f"### {title}", ""] + [line for _, _, line in items] + [""]
+        out += [f"### {title}", ""] + [render(item) for item in items] + [""]
     if not wrote:
         out.append("No patch changes in this release.")
     sys.stdout.write("\n".join(out).rstrip() + "\n")
