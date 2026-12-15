@@ -5,7 +5,8 @@ API=os.environ.get("GITHUB_API_URL","https://api.github.com")
 REPO=os.environ["GITHUB_REPOSITORY"]; TOKEN=os.environ["GITHUB_TOKEN"]; EVENT_NAME=os.environ.get("EVENT_NAME","")
 EVENT_PATH=os.environ.get("GITHUB_EVENT_PATH","")
 EVENT=json.load(open(EVENT_PATH)) if EVENT_PATH and os.path.getsize(EVENT_PATH)>0 else {}
-FIELDS=["App name","Android package name","Morphe patch name","App version installed","Morphe patcher version","Morphe patch bundle version","APK download source and direct link","Android version","Device make and model","What happened?","What should have happened?","Steps to reproduce","Screenshot or screen recording (required)"]
+BUG_FIELDS=["App name","Android package name","Morphe patch name","App version installed","Morphe patcher version","Morphe patch bundle version","APK download source and direct link","Android version","Device make and model","What happened?","What should have happened?","Steps to reproduce","Screenshot or screen recording (required)"]
+FEATURE_FIELDS=["App name","Android package name","Feature requested","Why is this useful?"]
 MEDIA=re.compile(r"https?://(?:github\.com/user-attachments/assets/|user-images\.githubusercontent\.com/|private-user-images\.githubusercontent\.com/|media\.githubusercontent\.com/)[^\s)]+",re.I)
 def api(path,method="GET",data=None):
  raw=json.dumps(data).encode() if data is not None else None
@@ -18,8 +19,8 @@ def section(body,name):
  v=m.group(1).strip(); return "" if v.lower() in {"_no response_","n/a","none"} else v
 def pkg(body):return section(body,"Android package name").strip().lower()
 def patch(body):return re.sub(r"\s+"," ",section(body,"Morphe patch name")).strip().lower()
-def missing(body):
- out=[x for x in FIELDS if not section(body,x)]
+def missing(body,fields=BUG_FIELDS):
+ out=[x for x in fields if not section(body,x)]
  source=section(body,"APK download source and direct link")
  if source and not re.search(r"https?://\S+",source):out.append("A direct URL to the APK source")
  evidence=section(body,"Screenshot or screen recording (required)")
@@ -39,11 +40,20 @@ def handle(issue):
  t=kind(issue)
  if t in {"other","app-update"}:return
  if t=="feature":
-  labels(issue,[],["question"])
-  app=section(issue.get("body",""),"App name"); request=section(issue.get("body",""),"Feature requested")
+  body=issue.get("body","")
+  app=section(body,"App name"); request=section(body,"Feature requested")
   if app and request:
    title="feat: "+app+" — "+request.splitlines()[0][:70]
    if issue.get("title")!=title:api(f"/issues/{issue['number']}","PATCH",{"title":title})
+  absent=missing(body,FEATURE_FIELDS)
+  if absent:
+   labels(issue,["question"],[])
+   key=hashlib.sha256("\n".join(absent).encode()).hexdigest()[:12]; marker="<!-- morphe-issue-bot:missing:"+key+" -->"
+   comments=api(f"/issues/{issue['number']}/comments?per_page=100")
+   if not any(marker in x.get("body","") for x in comments):
+    comment(issue["number"],"Please edit this feature request and add the missing information:\n\n"+"\n".join("- "+x for x in absent)+"\n\n"+marker)
+  else:
+   labels(issue,[],["question"])
   return
  labels(issue,[],[])
  app=section(issue.get("body",""),"App name"); package=pkg(issue.get("body","")); patch_name=patch(issue.get("body",""))
