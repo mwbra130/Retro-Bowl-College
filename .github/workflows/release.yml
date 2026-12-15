@@ -68,10 +68,11 @@ jobs:
           test -f "patches/build/libs/patches-${{ steps.ver.outputs.version }}.mpp"
       - name: Generate metadata and propose it in a PR
         env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
           VER: ${{ steps.ver.outputs.version }}
         run: |
           set -euo pipefail
+          gh auth setup-git
           for f in patches/patches-list.json patches/build/patches-list.json patches/build/libs/patches-list.json; do
             if [ -f "$f" ]; then cp "$f" patches-list.json; break; fi
           done
@@ -95,12 +96,16 @@ jobs:
           python3 .github/scripts/generate_patches_readme.py "${{ github.repository }}" main patches-list.json README.md
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git switch -c "automation/release-metadata-v$VER"
+          git switch -C "automation/release-metadata-v$VER"
           git add README.md patches-list.json patches-bundle.json
           if ! git diff --cached --quiet; then
             git commit -m "docs: update release metadata for v$VER"
-            git push origin "automation/release-metadata-v$VER"
-            gh pr create --base main --head "automation/release-metadata-v$VER" --title "chore: update release metadata for v$VER" --body "Generated README and bundle metadata refresh for v$VER. Merge after CI passes."
+            git push --force-with-lease origin "automation/release-metadata-v$VER"
+            if gh pr view "automation/release-metadata-v$VER" >/dev/null 2>&1; then
+              gh pr edit "automation/release-metadata-v$VER" --body "Generated README and bundle metadata refresh for v$VER. Merge after CI passes."
+            else
+              gh pr create --base main --head "automation/release-metadata-v$VER" --title "chore: update release metadata for v$VER" --body "Generated README and bundle metadata refresh for v$VER. Merge after CI passes."
+            fi
           else
             echo "Generated metadata is already current."
           fi
