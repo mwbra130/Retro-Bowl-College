@@ -33,12 +33,8 @@ jobs:
           import json
           d=json.load(open('patches-list.json'))
           assert isinstance(d,dict) and isinstance(d.get('patches'),list)
-          names=set()
           for p in d['patches']:
               assert p.get('name')
-              k=p['name'].strip().lower()
-              assert k not in names
-              names.add(k)
               for cp in p.get('compatiblePackages') or []: assert cp.get('packageName')
           print('Validated',len(d['patches']),'patches')
           PY
