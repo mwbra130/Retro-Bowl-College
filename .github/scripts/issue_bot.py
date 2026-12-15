@@ -37,8 +37,18 @@ def kind(issue):
 def handle(issue):
  t=kind(issue)
  if t=="other":return
- if t=="feature":labels(issue,[],["question"]);return
+ if t=="feature":
+  labels(issue,[],["question"])
+  app=section(issue.get("body",""),"App name"); request=section(issue.get("body",""),"Feature requested")
+  if app and request:
+   title="feat: "+app+" — "+request.splitlines()[0][:70]
+   if issue.get("title")!=title:api(f"/issues/{issue['number']}","PATCH",{"title":title})
+  return
  labels(issue,[],[])
+ app=section(issue.get("body",""),"App name"); package=pkg(issue.get("body","")); patch_name=patch(issue.get("body",""))
+ if app and package and patch_name:
+  title="bug: "+app+" — "+patch_name+" ("+package+")"
+  if issue.get("title")!=title:api(f"/issues/{issue['number']}","PATCH",{"title":title})
  absent=missing(issue.get("body",""))
  if absent:
   labels(issue,["question"],[])
