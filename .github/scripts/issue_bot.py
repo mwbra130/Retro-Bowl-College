@@ -21,10 +21,11 @@ def pkg(body):return section(body,"Android package name").strip().lower()
 def patch(body):return re.sub(r"\s+"," ",section(body,"Morphe patch name")).strip().lower()
 def missing(body,fields=BUG_FIELDS):
  out=[x for x in fields if not section(body,x)]
- source=section(body,"APK download source and direct link")
- if source and not re.search(r"https?://\S+",source):out.append("A direct URL to the APK source")
- evidence=section(body,"Screenshot or screen recording (required)")
- if not MEDIA.search(body or ""):out.append("A GitHub screenshot/video attachment URL")
+ if fields==BUG_FIELDS:
+  source=section(body,"APK download source and direct link")
+  if source and not re.search(r"https?://\\S+",source):out.append("A direct URL to the APK source")
+  evidence=section(body,"Screenshot or screen recording (required)")
+  if not MEDIA.search(body or ""):out.append("A GitHub screenshot/video attachment URL")
  return list(dict.fromkeys(out))
 def labels(issue,add=(),remove=()):
  old=[x["name"] for x in issue.get("labels",[])]; new=list(dict.fromkeys([x for x in old if x not in remove]+list(add)))
