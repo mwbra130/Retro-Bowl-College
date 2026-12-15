@@ -13,7 +13,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - run: python -m pip install --disable-pip-version-check pyyaml
+      - run: python -m pip install --disable-pip-version-check pyyaml google-play-scraper
       - name: Validate JSON and YAML
         run: |
           python - <<'PY'
