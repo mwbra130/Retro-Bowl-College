@@ -47,7 +47,7 @@ body:
     validations: { required: true }
   - type: textarea
     id: expected
-    attributes: { label: What should have happened? }
+    attributes: { label: 'What should have happened?' }
     validations: { required: true }
   - type: textarea
     id: steps
