@@ -72,11 +72,9 @@ jobs:
           VER: ${{ steps.ver.outputs.version }}
         run: |
           set -euo pipefail
-          if [ ! -f patches-list.json ]; then
-            for f in patches/patches-list.json patches/build/patches-list.json patches/build/libs/patches-list.json; do
-              if [ -f "$f" ]; then cp "$f" patches-list.json; break; fi
-            done
-          fi
+          for f in patches/patches-list.json patches/build/patches-list.json patches/build/libs/patches-list.json; do
+            if [ -f "$f" ]; then cp "$f" patches-list.json; break; fi
+          done
           if [ ! -f patches-list.json ]; then
             python3 - <<'PY'
           import zipfile
