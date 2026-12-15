@@ -3,7 +3,8 @@ import hashlib,json,os,re,urllib.request
 from datetime import datetime,timezone
 API=os.environ.get("GITHUB_API_URL","https://api.github.com")
 REPO=os.environ["GITHUB_REPOSITORY"]; TOKEN=os.environ["GITHUB_TOKEN"]; EVENT_NAME=os.environ.get("EVENT_NAME","")
-EVENT=json.load(open(os.environ["GITHUB_EVENT_PATH"]))
+EVENT_PATH=os.environ.get("GITHUB_EVENT_PATH","")
+EVENT=json.load(open(EVENT_PATH)) if EVENT_PATH and os.path.getsize(EVENT_PATH)>0 else {}
 FIELDS=["App name","Android package name","Morphe patch name","App version installed","Morphe patcher version","Morphe patch bundle version","APK download source and direct link","Android version","Device make and model","What happened?","What should have happened?","Steps to reproduce","Screenshot or screen recording (required)"]
 MEDIA=re.compile(r"https?://(?:github\.com/user-attachments/assets/|user-images\.githubusercontent\.com/|private-user-images\.githubusercontent\.com/|media\.githubusercontent\.com/)[^\s)]+",re.I)
 def api(path,method="GET",data=None):
