@@ -9,6 +9,7 @@ on:
 permissions:
   actions: read
   contents: read
+  packages: read
   security-events: write
 jobs:
   analyze:
@@ -18,4 +19,14 @@ jobs:
       - uses: github/codeql-action/init@v3
         with:
           languages: java-kotlin, python
+          build-mode: manual
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Build for Kotlin analysis
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: ./gradlew :patches:buildAndroid :patches:generatePatchesList -Pversion=0.0.0 --no-daemon
       - uses: github/codeql-action/analyze@v3
