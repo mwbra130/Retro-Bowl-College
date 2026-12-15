@@ -130,4 +130,4 @@ jobs:
           VER: ${{ steps.ver.outputs.version }}
         run: |
           set -euo pipefail
-          gh release create "v$VER" "patches/build/libs/patches-$VER.mpp" --title "v$VER" --notes-file /tmp/notes.md
+          gh release create "v$VER" "patches/build/libs/patches-$VER.mpp" --target "${{ github.sha }}" --title "v$VER" --notes-file /tmp/notes.md
