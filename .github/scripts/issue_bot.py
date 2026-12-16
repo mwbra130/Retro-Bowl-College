@@ -83,15 +83,12 @@ def clean_line(text, max_len=None):
 
 
 def short_desc(text, max_words=5):
-  # Remove URLs and markdown symbols, then take the first 3-5 words
-  text = re.sub(r"https?://\S+", "", text or "")
-  text = re.sub(r"[`*_#>\[\]()]", " ", text)
-  first_sentence = re.split(r"[\r\n.!?]+", text)[0]
-  words = [
-      w.strip(".,;:-—'\"")
-      for w in first_sentence.split()
-      if w.strip(".,;:-—'\"")
-  ]
+  # Build a compact title fragment from the first meaningful sentence.
+  text = re.sub(r"https?://\\S+", "", text or "")
+  text = re.sub(r"[\x60*_#>\\[\\]()]"," ",text)
+  first_sentence = re.split(r"[\\r\\n.!?]+", text)[0]
+  words = [w.strip(".,;:-—'\\\"") for w in first_sentence.split()]
+  words = [w for w in words if w]
   return " ".join(words[:max_words])
 
 
@@ -106,9 +103,9 @@ def patch(body):
 def format_title(issue, issue_kind):
   body = issue.get("body", "")
   raw_title = re.sub(
-      r"^(?:bug|feat|feature)\s*:\s*", "", issue.get("title", ""), flags=re.I
+      r"^(?:bug|feat|feature)\\s*:\\s*", "", issue.get("title", ""), flags=re.I
   )
-  app = clean_line(section(body, "App name"), max_len=40)
+  app = clean_line(section(body, "App name"), max_len=40) or "Unknown app"
 
   if issue_kind == "bug":
     desc = (
@@ -117,9 +114,7 @@ def format_title(issue, issue_kind):
         or short_desc(raw_title)
         or "issue reported"
     )
-    if app:
-      return f"bug: {app} - {desc}"
-    return f"bug: {desc}"
+    return f"bug: {app} - {desc}"
 
   if issue_kind == "feature":
     desc = (
@@ -127,9 +122,7 @@ def format_title(issue, issue_kind):
         or short_desc(raw_title)
         or "new feature request"
     )
-    if app:
-      return f"feat: {app} — {desc}"
-    return f"feat: {desc}"
+    return f"feat: {app} - {desc}"
 
   return issue.get("title", "")
 
