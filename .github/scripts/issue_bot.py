@@ -137,10 +137,9 @@ def missing(body, fields=None):
     """Return only missing required fields, plus URL/attachment format errors when supplied."""
     fields = BUG_FIELDS if fields is None else fields
     absent = [name for name in fields if not section(body, name)]
-    for name in ("App URL", "APK download source and direct link"):
-        value = section(body, name)
-        if value and not URL.search(value):
-            absent.append("A valid HTTPS URL for " + name.lower())
+    app_url = section(body, "App URL")
+    if app_url and not URL.search(app_url):
+        absent.append("A valid HTTPS URL for the app")
     source = section(body, "APK download source and direct link")
     if source and not URL.search(source):
         absent.append("A direct URL to the APK source")
@@ -179,7 +178,7 @@ def format_title(issue, issue_type):
     else:
         result = prefix + (" " + app if app else "")
         if summary and summary.lower() != app.lower():
-            result += " - " + summary
+            result += (" - " if app else " ") + summary
     return result.strip()[:180]
 
 
