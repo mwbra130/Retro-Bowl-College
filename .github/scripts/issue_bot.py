@@ -85,10 +85,30 @@ def section(body, name):
 
 
 def clean_summary(value, limit=90):
-    value = re.sub(r"^\s*(?:[-*]\s*)?", "", (value or "").strip())
-    value = re.sub(r"\s+", " ", value.splitlines()[0] if value else "").strip()
+    lines = (value or "").splitlines()
+    selected = ""
+    for line in lines:
+        line = re.sub(r"^\s*(?:[-*]\s*)?", "", line.strip())
+        line = re.sub(r"^\((.*)\)$", r"\1", line).strip()
+        if not line or URL.fullmatch(line):
+            continue
+        if re.fullmatch(r"\[[^]]+\]\(https?://[^)]+\)", line, re.I):
+            continue
+        selected = line
+        break
+    value = re.sub(r"\s+", " ", selected).strip()
     value = re.sub(r"^[\s:—–-]+|[\s.]+$", "", value)
+    value = re.sub(r"^\*\*(.*)\*\*$", r"\1", value)
     return value[:limit].rstrip()
+
+
+def legacy_form(issue, issue_type):
+    body = issue.get("body") or ""
+    if issue_type == "bug":
+        return bool(section(body, "Bug description") and not section(body, "What happened?"))
+    if issue_type == "feature":
+        return bool(section(body, "Feature description") and not section(body, "Feature requested"))
+    return False
 
 
 def app_name(body):
@@ -247,11 +267,6 @@ def handle_issue(issue):
     if kind in {"other", "app-update"}:
         return
     body = issue.get("body") or ""
-    title = format_title(issue, kind)
-    if title and title != issue.get("title"):
-        api("/issues/" + str(issue["number"]), "PATCH", {"title": title})
-        issue["title"] = title
-
     category_label = {
         "bug": "bug",
         "feature": "new-patch",
@@ -260,6 +275,17 @@ def handle_issue(issue):
         "question": "question",
     }[kind]
     set_labels(issue, [category_label], ["enhancement"])
+
+    # Existing reports created with the old forms use different headings.
+    # Keep them intact instead of incorrectly requesting fields they never had.
+    if legacy_form(issue, kind):
+        set_labels(issue, (), ["question"])
+        return
+
+    title = format_title(issue, kind)
+    if title and title != issue.get("title"):
+        api("/issues/" + str(issue["number"]), "PATCH", {"title": title})
+        issue["title"] = title
 
     absent = missing(body, required_fields(kind))
     if absent:
