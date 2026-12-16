@@ -41,5 +41,5 @@ jobs:
           done < failed-runs.txt
           echo "Deleted $deleted failed workflow runs."
       - name: Report dry run
-        if: `!inputs.delete_failed`
+        if: ${{ !inputs.delete_failed }}
         run: echo "Found ${{ steps.failed.outputs.count }} failed runs; none were deleted."
