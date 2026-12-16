@@ -46,6 +46,21 @@ MEDIA = re.compile(
 )
 
 
+def paginated(path):
+  """Fetch every page from a GitHub list endpoint (up to GitHub's 100/page limit)."""
+  results = []
+  page = 1
+  while True:
+    separator = "&" if "?" in path else "?"
+    batch = api(f"{path}{separator}per_page=100&page={page}")
+    if not isinstance(batch, list):
+      raise TypeError(f"Expected a paginated list from {path}")
+    results.extend(batch)
+    if len(batch) < 100:
+      return results
+    page += 1
+
+
 def api(path, method="GET", data=None):
   raw = json.dumps(data).encode() if data is not None else None
   req = urllib.request.Request(
@@ -209,7 +224,7 @@ def handle(issue):
 
   p, pt = pkg(body), patch(body)
   if p and pt:
-    all_issues = api("/issues?state=all&per_page=100&sort=updated&direction=desc")
+    all_issues = paginated("/issues?state=all&sort=updated&direction=desc")
     dup = [
         x
         for x in all_issues
@@ -261,7 +276,7 @@ def confirm(issue, c):
 
 
 def confirm_reactions():
-  for issue in api("/issues?state=open&per_page=100"):
+  for issue in paginated("/issues?state=open"):
     if "pull_request" in issue or kind(issue) != "bug":
       continue
     for item in api(f"/issues/{issue['number']}/comments?per_page=100"):
@@ -291,7 +306,7 @@ def reconcile_existing():
 def stale():
   reconcile_existing()
   confirm_reactions()
-  for issue in api("/issues?state=open&labels=question&per_page=100"):
+  for issue in paginated("/issues?state=open&labels=question"):
     if (
         "pull_request" in issue
         or kind(issue) != "bug"
