@@ -21,7 +21,7 @@ class Tests(unittest.TestCase):
 
  def test_bug_title_formula(self):
   issue={"title":"Bug: old title","body":body(**{"App name":"Google Maps","What happened?":"Compass button disappears after patch"})}
-  self.assertEqual(b.format_title(issue,"bug"),"bug: Google Maps - Compass button disappears after")
+  self.assertEqual(b.format_title(issue,"bug"),"bug: Google Maps - Compass button disappears after patch")
  def test_feature_title_formula(self):
   issue={"title":"Feature: old title","body":body(**{"App name":"YouTube Music","Feature requested":"Add remote playback controls"})}
   self.assertEqual(b.format_title(issue,"feature"),"feat: YouTube Music - Add remote playback controls")
