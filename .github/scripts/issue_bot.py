@@ -64,13 +64,6 @@ def api(path, method="GET", data=None):
     return json.loads(raw) if raw else {}
 
 
-def clean_line(text, max_len=None):
-  text = re.sub(r"\s+", " ", text or "").strip()
-  if max_len and len(text) > max_len:
-    text = text[:max_len].rstrip(" .,;:-") + "…"
-  return text
-
-
 def section(body, name):
   m = re.search(
       r"(?ims)^###\s+" + re.escape(name) + r"\s*\n(.*?)(?=^###\s+|\Z)",
@@ -80,6 +73,26 @@ def section(body, name):
     return ""
   v = m.group(1).strip()
   return "" if v.lower() in {"_no response_", "n/a", "none"} else v
+
+
+def clean_line(text, max_len=None):
+  text = re.sub(r"\s+", " ", text or "").strip()
+  if max_len and len(text) > max_len:
+    text = text[:max_len].rstrip(" .,;:-")
+  return text
+
+
+def short_desc(text, max_words=5):
+  # Remove URLs and markdown symbols, then take the first 3-5 words
+  text = re.sub(r"https?://\S+", "", text or "")
+  text = re.sub(r"[`*_#>\[\]()]", " ", text)
+  first_sentence = re.split(r"[\r\n.!?]+", text)[0]
+  words = [
+      w.strip(".,;:-—'\"")
+      for w in first_sentence.split()
+      if w.strip(".,;:-—'\"")
+  ]
+  return " ".join(words[:max_words])
 
 
 def pkg(body):
@@ -96,29 +109,27 @@ def format_title(issue, issue_kind):
       r"^(?:bug|feat|feature)\s*:\s*", "", issue.get("title", ""), flags=re.I
   )
   app = clean_line(section(body, "App name"), max_len=40)
-  package = pkg(body)
 
   if issue_kind == "bug":
-    patch_name = clean_line(section(body, "Morphe patch name"), max_len=60).lower()
-    if app and patch_name and package:
-      return f"bug: {app} — {patch_name} ({package})"
-    if app and patch_name:
-      return f"bug: {app} — {patch_name}"
-    if app and package:
-      return f"bug: {app} ({package})"
-    fallback = clean_line(raw_title, max_len=80) or "Untitled bug report"
-    return f"bug: {fallback}"
+    desc = (
+        short_desc(section(body, "What happened?"))
+        or short_desc(section(body, "Morphe patch name"))
+        or short_desc(raw_title)
+        or "issue reported"
+    )
+    if app:
+      return f"bug: {app} - {desc}"
+    return f"bug: {desc}"
 
   if issue_kind == "feature":
-    request = clean_line(section(body, "Feature requested"), max_len=70)
-    if app and request and package:
-      return f"feat: {app} — {request} ({package})"
-    if app and request:
-      return f"feat: {app} — {request}"
-    if app and package:
-      return f"feat: {app} ({package})"
-    fallback = clean_line(raw_title, max_len=80) or "Untitled feature request"
-    return f"feat: {fallback}"
+    desc = (
+        short_desc(section(body, "Feature requested"))
+        or short_desc(raw_title)
+        or "new feature request"
+    )
+    if app:
+      return f"feat: {app} — {desc}"
+    return f"feat: {desc}"
 
   return issue.get("title", "")
 
@@ -315,4 +326,3 @@ def main():
     stale()
     return
   if EVENT_NAME == "issues":
-    i = EVENT["issue"]
