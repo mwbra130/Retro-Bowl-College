@@ -69,7 +69,7 @@ jobs:
           test -f "patches/build/libs/patches-${{ steps.ver.outputs.version }}.mpp"
       - name: Generate metadata and propose it in a PR
         env:
-          GH_TOKEN: ${{ secrets.PRIVATE_REPO_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           VER: ${{ steps.ver.outputs.version }}
         run: |
           set -euo pipefail
