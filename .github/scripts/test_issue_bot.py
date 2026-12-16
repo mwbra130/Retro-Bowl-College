@@ -18,4 +18,14 @@ class Tests(unittest.TestCase):
  def test_source_requires_url(self):self.assertIn("A direct URL to the APK source",b.missing(body(**{"APK download source and direct link":"APKMirror"})))
  def test_evidence_requires_attachment(self):self.assertIn("A GitHub screenshot/video attachment URL",b.missing(body(**{"Screenshot or screen recording (required)":"see attached"})))
  def test_attachment_link(self):self.assertNotIn("A GitHub screenshot/video attachment URL",b.missing(body(**{"Screenshot or screen recording (required)":"https://github.com/user-attachments/assets/test"})))
+
+ def test_bug_title_formula(self):
+  issue={"title":"Bug: old title","body":body(**{"App name":"Google Maps","What happened?":"Compass button disappears after patch"})}
+  self.assertEqual(b.format_title(issue,"bug"),"bug: Google Maps - Compass button disappears after")
+ def test_feature_title_formula(self):
+  issue={"title":"Feature: old title","body":body(**{"App name":"YouTube Music","Feature requested":"Add remote playback controls"})}
+  self.assertEqual(b.format_title(issue,"feature"),"feat: YouTube Music - Add remote playback controls")
+ def test_bug_title_falls_back_to_patch_name(self):
+  issue={"title":"Bug: old title","body":body(**{"App name":"Maps","Morphe patch name":"Hide bottom navigation"})}
+  self.assertEqual(b.format_title(issue,"bug"),"bug: Maps - Hide bottom navigation")
 if __name__=="__main__":unittest.main()
