@@ -106,6 +106,30 @@ class IssueBotTests(unittest.TestCase):
         issue = {"title": "wrong", "body": form_body(**{"Question": "How do I install a patch?"})}
         self.assertEqual(bot.format_title(issue, "question"), "question: How do I install a patch?")
 
+    def test_summary_skips_app_url_and_uses_the_request(self):
+        issue = {"title": "feat: Idle Ball Escape: Smash Rings - old", "body": form_body(**{
+            "App name": "Idle Ball Escape: Smash Rings",
+            "Feature requested": "https://play.google.com/store/apps/details?id=example.app\n\n(free purchases and no ads please, thank you)",
+        })}
+        self.assertEqual(
+            bot.format_title(issue, "feature"),
+            "feat: Idle Ball Escape: Smash Rings - free purchases and no ads please, thank you",
+        )
+
+    def test_legacy_bug_form_is_not_reclassified(self):
+        issue = {"title": "bug: Timemark - photo code missing", "body": form_body(**{
+            "Bug description": "Photos do not include the code.",
+            "Error logs": "_No response_",
+        })}
+        self.assertTrue(bot.legacy_form(issue, "bug"))
+
+    def test_legacy_feature_form_is_not_reclassified(self):
+        issue = {"title": "feat: aodNotify - support alternate app variant", "body": form_body(**{
+            "Feature description": "Please support this alternate version.",
+            "Motivation": "The apps are very similar.",
+        })}
+        self.assertTrue(bot.legacy_form(issue, "feature"))
+
     def test_app_update_is_not_reformatted(self):
         issue = {"title": "Update Example App to v2", "labels": [{"name": "app-update"}]}
         self.assertEqual(bot.issue_kind(issue), "app-update")
