@@ -6,7 +6,7 @@ import re
 import urllib.request
 from datetime import datetime, timezone
 
-API = os.environ.get("GITHUB_API_URL", "https://github.com")
+API = os.environ.get("GITHUB_API_URL", "https://api.github.com")
 REPO = os.environ["GITHUB_REPOSITORY"]
 TOKEN = os.environ["GITHUB_TOKEN"]
 EVENT_NAME = os.environ.get("EVENT_NAME", "")
@@ -326,3 +326,20 @@ def main():
     stale()
     return
   if EVENT_NAME == "issues":
+
+    action = EVENT.get("action", "")
+    issue = EVENT.get("issue")
+    if not issue or action == "closed":
+      return
+    handle(issue)
+    return
+  if EVENT_NAME == "issue_comment":
+    issue = EVENT.get("issue")
+    comment_data = EVENT.get("comment")
+    if issue and comment_data:
+      confirm(issue, comment_data)
+    return
+
+
+if __name__ == "__main__":
+  main()
