@@ -103,9 +103,9 @@ jobs:
             git commit -m "docs: update release metadata for v$VER"
             git push --force-with-lease origin "automation/release-metadata-v$VER"
             if gh pr view "automation/release-metadata-v$VER" >/dev/null 2>&1; then
-              gh pr edit "automation/release-metadata-v$VER" --body "Generated README and bundle metadata refresh for v$VER. Merge after CI passes."
+              gh pr edit "automation/release-metadata-v$VER" --body "Generated README and bundle metadata refresh for v$VER. Merge after CI passes." || echo "::warning::Could not update metadata PR; continuing release."
             else
-              gh pr create --base main --head "automation/release-metadata-v$VER" --title "chore: update release metadata for v$VER" --body "Generated README and bundle metadata refresh for v$VER. Merge after CI passes."
+              gh pr create --base main --head "automation/release-metadata-v$VER" --title "chore: update release metadata for v$VER" --body "Generated README and bundle metadata refresh for v$VER. Merge after CI passes." || echo "::warning::Could not create metadata PR; branch was pushed and release will continue."
             fi
           else
             echo "Generated metadata is already current."
