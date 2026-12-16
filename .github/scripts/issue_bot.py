@@ -84,9 +84,9 @@ def clean_line(text, max_len=None):
 
 def short_desc(text, max_words=5):
   # Build a compact title fragment from the first meaningful sentence.
-  text = re.sub(r"https?://\\S+", "", text or "")
-  text = re.sub(r"[\x60*_#>\\[\\]()]"," ",text)
-  first_sentence = re.split(r"[\\r\\n.!?]+", text)[0]
+  text = re.sub(r"https?://\S+", "", text or "")
+  text = re.sub(r"[\x60*_#>\[\]()]"," ",text)
+  first_sentence = re.split(r"[\r\n.!?]+", text)[0]
   words = [w.strip(".,;:-—'\\\"") for w in first_sentence.split()]
   words = [w for w in words if w]
   return " ".join(words[:max_words])
@@ -103,7 +103,7 @@ def patch(body):
 def format_title(issue, issue_kind):
   body = issue.get("body", "")
   raw_title = re.sub(
-      r"^(?:bug|feat|feature)\\s*:\\s*", "", issue.get("title", ""), flags=re.I
+      r"^(?:bug|feat|feature)\s*:\s*", "", issue.get("title", ""), flags=re.I
   )
   app = clean_line(section(body, "App name"), max_len=40) or "Unknown app"
 
