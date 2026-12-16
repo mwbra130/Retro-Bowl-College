@@ -310,6 +310,12 @@ def confirm_duplicate_reactions():
                 break
 
 
+def reconcile_existing():
+    for issue in api("/issues?state=open&per_page=100"):
+        if "pull_request" not in issue and issue_kind(issue) in {"bug", "feature", "new-app", "new-patch", "question"}:
+            handle_issue(issue)
+
+
 def close_stale_incomplete():
     for issue in api("/issues?state=open&labels=question&per_page=100"):
         if "pull_request" in issue:
@@ -338,6 +344,7 @@ def main():
             event = json.load(stream)
 
     if EVENT_NAME in {"schedule", "workflow_dispatch"}:
+        reconcile_existing()
         confirm_duplicate_reactions()
         close_stale_incomplete()
         return
