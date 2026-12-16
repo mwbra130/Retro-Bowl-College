@@ -315,6 +315,14 @@ def reconcile_existing():
             handle_issue(issue)
 
 
+def remove_legacy_labels():
+    try:
+        api("/labels/enhancement", "DELETE")
+    except urllib.error.HTTPError as error:
+        if error.code != 404:
+            raise
+
+
 def close_stale_incomplete():
     for issue in api("/issues?state=open&labels=question&per_page=100"):
         if "pull_request" in issue:
@@ -342,10 +350,11 @@ def main():
         with open(EVENT_PATH, encoding="utf-8") as stream:
             event = json.load(stream)
 
-    if EVENT_NAME in {"schedule", "workflow_dispatch"}:
+    if EVENT_NAME in {"schedule", "workflow_dispatch", "push"}:
         reconcile_existing()
         confirm_duplicate_reactions()
         close_stale_incomplete()
+        remove_legacy_labels()
         return
     if EVENT_NAME == "issues":
         issue = event.get("issue")
