@@ -2,7 +2,7 @@
 
 Some apps I patch and maintain for Morphe. **Use GitHub for bug reports and patch requests:** [report a bug](https://github.com/mwbra130/Retro-Bowl-College/issues/new?template=bug_report.yml) · [request a patch](https://github.com/mwbra130/Retro-Bowl-College/issues/new?template=feature_request.yml). For general Morphe discussion, visit [Reddit](https://www.reddit.com/r/MorpheApp/). See also: [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Patch testing standards](TESTING.md).
 
-**50 apps · 124 patches** · current bundle: [v0.0.3](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.3)
+**50 apps · 124 patches** · current bundle: [v0.0.4](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.4)
 
 ## Apps
 
@@ -13,7 +13,7 @@ Some apps I patch and maintain for Morphe. **Use GitHub for bug reports and patc
      the GRID_START / GRID_END markers on every release — new apps get their name, Play
      Store icon and experimental marker automatically, and grid names link to the
      detailed sections below (which use the apps' full Play Store names). Kept OUTSIDE the auto-generated patches
-     block below on purpose. Reflects bundle v0.0.3. -->
+     block below on purpose. Reflects bundle v0.0.4. -->
 
 <!-- GRID_START -->
 <table>
@@ -256,7 +256,7 @@ Some apps I patch and maintain for Morphe. **Use GitHub for bug reports and patc
 ## Patch descriptions
 
 <!-- PATCHES_START -->
-> **[v0.0.3](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;124 patches total
+> **[v0.0.4](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.4)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;124 patches total
 <a id="app-com-torukmakto-beautyframe" name="app-com-torukmakto-beautyframe"></a>
 <details>
 <summary>Beauty Frame: Shot On & EXIF&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
