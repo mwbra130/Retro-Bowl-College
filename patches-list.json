@@ -1,6 +1,6 @@
 {
   "NOTE": "Do NOT manually edit this file. This file is automatically updated when semantic release (release.yml) runs. Manually editing this file can break your releases and break third party tools that use this file.",
-  "version": "0.0.3",
+  "version": "0.0.8",
   "patches": [
     {
       "name": "Bypass PairIP license check",
@@ -1293,7 +1293,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in with Google through MicroG-RE instead of Google Play services, so Google sign-in works in this patched build. MicroG-RE must be installed first. Push notifications and other Google services also go through MicroG-RE while this patch is on.",
+      "description": "Signs in with Google through Morphe MicroG instead of Google Play services, so Google sign-in works in this patched build. Morphe MicroG 8.0 or newer (app.morphe.android.gms) must be installed and signed in first; the old microG package will not work with this build. Push notifications and other Google services also go through Morphe MicroG while this patch is on.",
       "default": true,
       "dependencies": [
         "ResourcePatch"
@@ -1321,7 +1321,7 @@
     },
     {
       "name": "GmsCore support",
-      "description": "Signs in with Google through MicroG-RE instead of Google Play services, so Google sign-in works in this patched build. MicroG-RE must be installed first. Push notifications and other Google services also go through MicroG-RE while this patch is on.",
+      "description": "Signs in with Google through Morphe MicroG instead of Google Play services, so Google sign-in works in this patched build. Morphe MicroG 8.0 or newer (app.morphe.android.gms) must be installed and signed in first; the old microG package will not work with this build. Push notifications and other Google services also go through Morphe MicroG while this patch is on.",
       "default": true,
       "dependencies": [
         "ResourcePatch"
@@ -2435,7 +2435,7 @@
     },
     {
       "name": "Sign in with Google through microG",
-      "description": "Routes BookMyShow's Google sign-in to microG-RE (MicroG-RE or ReVanced GmsCore), so a re-signed build can sign in with a Google account. Includes the Play services availability fix, so the splash update dialog never appears. Needs microG installed; without it, Google sign-in will not work.",
+      "description": "Routes BookMyShow's Google sign-in to Morphe MicroG, so a re-signed build can sign in with a Google account. Includes the Play services availability fix, so the splash update dialog never appears. Morphe MicroG 8.0 or newer (app.morphe.android.gms) must be installed and signed in first; the old microG package will not work with this build, and without Morphe MicroG, Google sign-in will not work.",
       "default": false,
       "dependencies": [
         "ResourcePatch",
@@ -2464,7 +2464,7 @@
     },
     {
       "name": "Sign in with Google through microG",
-      "description": "Signs in with Google through MicroG-RE instead of Credential Manager. MicroG-RE must be installed and signed in first. Push notifications and other Google services also go through MicroG-RE while this patch is on.",
+      "description": "Signs in with Google through Morphe MicroG instead of Credential Manager. Morphe MicroG 8.0 or newer (app.morphe.android.gms) must be installed and signed in first; the old microG package will not work with this build. Push notifications and other Google services also go through Morphe MicroG while this patch is on.",
       "default": true,
       "dependencies": [
         "ResourcePatch"
