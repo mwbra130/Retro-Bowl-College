@@ -503,6 +503,8 @@ def apply_ai_labels(issue, kind):
     labels = list(issue.get("_ai_labels") or [])
     if category and category not in labels:
         labels.append(category)
+    if kind in {"bug", "question"} and kind not in labels:
+        labels.append(kind)
     if labels:
         conflicts = [x for x in ("bug", "new-app", "new-patch", "question", "app-update")
                      if x not in labels]
