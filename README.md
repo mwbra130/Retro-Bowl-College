@@ -2,7 +2,7 @@
 
 Some apps I patch and maintain for Morphe. **Use GitHub for bug reports and patch requests:** [report a bug](https://github.com/mwbra130/Retro-Bowl-College/issues/new?template=bug_report.yml) · [request a patch](https://github.com/mwbra130/Retro-Bowl-College/issues/new?template=feature_request.yml). For general Morphe discussion, visit [Reddit](https://www.reddit.com/r/MorpheApp/). See also: [Contributing](CONTRIBUTING.md) · [Support](SUPPORT.md) · [Security](SECURITY.md) · [Patch testing standards](TESTING.md).
 
-**50 apps · 124 patches** · current bundle: [v0.0.3](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.3)
+**50 apps · 124 patches** · current bundle: [v0.0.5](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.5)
 
 ## Apps
 
@@ -13,7 +13,7 @@ Some apps I patch and maintain for Morphe. **Use GitHub for bug reports and patc
      the GRID_START / GRID_END markers on every release — new apps get their name, Play
      Store icon and experimental marker automatically, and grid names link to the
      detailed sections below (which use the apps' full Play Store names). Kept OUTSIDE the auto-generated patches
-     block below on purpose. Reflects bundle v0.0.3. -->
+     block below on purpose. Reflects bundle v0.0.5. -->
 
 <!-- GRID_START -->
 <table>
@@ -256,7 +256,7 @@ Some apps I patch and maintain for Morphe. **Use GitHub for bug reports and patc
 ## Patch descriptions
 
 <!-- PATCHES_START -->
-> **[v0.0.3](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.3)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;124 patches total
+> **[v0.0.5](https://github.com/mwbra130/Retro-Bowl-College/releases/tag/v0.0.5)**&nbsp;&nbsp;•&nbsp;&nbsp;`main`&nbsp;&nbsp;•&nbsp;&nbsp;124 patches total
 <a id="app-com-torukmakto-beautyframe" name="app-com-torukmakto-beautyframe"></a>
 <details>
 <summary>Beauty Frame: Shot On & EXIF&nbsp;&nbsp;•&nbsp;&nbsp;3 patches</summary>
@@ -378,7 +378,7 @@ Some apps I patch and maintain for Morphe. **Use GitHub for bug reports and patc
 | Patch | Description | Options |
 |----------|----------------|-----------|
 | [Bypass PairIP license check](#bypass-pairip-license-check) | Stops the app checking its Play Store licence, so the patched app can open. It does not unlock premium by itself. |  |
-| [GmsCore support](#gmscore-support) | Signs in with Google through MicroG-RE instead of Google Play services, so Google sign-in works in this patched build. MicroG-RE must be installed first. Push notifications and other Google services also go through MicroG-RE while this patch is on. |  |
+| [GmsCore support](#gmscore-support) | Signs in with Google through Morphe MicroG instead of Google Play services, so Google sign-in works in this patched build. Morphe MicroG 8.0 or newer (app.morphe.android.gms) must be installed and signed in first; the old microG package will not work with this build. Push notifications and other Google services also go through Morphe MicroG while this patch is on. |  |
 | [Remove ads](#remove-ads) | Stops banner and interstitial ads from loading, including the Ad Manager banner. |  |
 | [Remove telemetry](#remove-telemetry) | Stops Firebase analytics and crash reporting and removes the advertising ID permissions. Sign-in, push notifications and the rest of the app keep working. |  |
 | [Show Premium plan](#show-premium-plan) | Makes the subscription screens report Premium: every parsed plan is typed Premium and the status and upgrade screens name the current plan Premium Plan. Display only; it does not unlock anything by itself and works alongside Unlock Premium. Server-side premium actions (a second vehicle, monthly reports, AI credits, vehicle sharing) are still refused by the server; unproven until phone-tested. |  |
