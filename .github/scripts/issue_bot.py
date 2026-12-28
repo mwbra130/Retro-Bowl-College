@@ -345,7 +345,10 @@ def ai_summary(issue, issue_type):
         words_ok = 5 <= len(text.split()) <= 7
         needed = min(len(app_words), 2)
         app_ok = not app_words or sum(w in text.lower() for w in app_words) >= needed
-        package_ok = not re.search(r"\b[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}\b", text)
+        negation_ok = not (re.search(r'\b(no|remove|without)\s+ads?\b', facts, re.I)
+                           and re.search(r'\bads?\b', text, re.I)
+                           and not re.search(r'\b(no|remove|adfree|ad-free)\b', text, re.I))
+        package_ok = negation_ok and not re.search(r"\b[a-z][a-z0-9_]*(?:\.[a-z][a-z0-9_]*){2,}\b", text)
         if words_ok and app_ok and package_ok:
             verdict = call_ai(
                 "Facts about a GitHub issue:\n" + facts.strip() + "\n\n"
@@ -501,7 +504,9 @@ def apply_ai_labels(issue, kind):
     if category and category not in labels:
         labels.append(category)
     if labels:
-        set_labels(issue, labels, ["enhancement"])
+        conflicts = [x for x in ("bug", "new-app", "new-patch", "question", "app-update")
+                     if x not in labels]
+        set_labels(issue, labels, ["enhancement"] + conflicts)
 
 
 def handle_issue(issue, rename=False, triage=False):
@@ -554,7 +559,7 @@ def confirm_duplicate_reactions():
 
 def reconcile_existing(rename=False):
     for issue in api("/issues?state=open&per_page=100"):
-        if "pull_request" not in issue and issue_kind(issue) in {"bug", "feature", "new-app", "new-patch", "question"}:
+        if "pull_request" not in issue:
             handle_issue(issue, rename=rename, triage=rename)
 
 
